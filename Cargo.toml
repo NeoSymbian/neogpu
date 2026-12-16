@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+# NeoSymbian's Adreno GPU user-side driver: register constants generated from Mesa's rnndb (adreno-regs) and the PM4
+# command-stream builder + 2D blit planner (neogpu). Both no_std, tested on the host; the e32 binding comes later.
+[workspace]
+resolver = "3"
+members = ["crates/adreno-regs", "crates/neogpu"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"

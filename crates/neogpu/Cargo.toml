@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "neogpu"
+description = "NeoSymbian's Adreno a6xx PM4 command-stream builder and 2D blit planner"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+adreno-regs = { path = "../adreno-regs" }

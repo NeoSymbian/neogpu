@@ -1,0 +1,7 @@
+[toolchain]
+# As NeoSymbian/e32-rs: one pinned nightly for the host gates and `cargo arm` (the custom target builds core from
+# source, which needs nightly + rust-src). thumbv7em-none-eabihf is only the no_std compile check, never shipped.
+channel = "nightly-2026-10-20"
+components = ["rust-src", "llvm-tools", "rustfmt", "clippy"]
+targets = ["thumbv7em-none-eabihf"]
+profile = "minimal"
