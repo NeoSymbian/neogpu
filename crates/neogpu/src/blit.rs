@@ -16,6 +16,10 @@ pub struct Chip {
     pub ccu_color_offset: u32,
     /// `blit_wfi_quirk`: a `CP_WAIT_FOR_IDLE` before every `CP_BLIT` (turnip `r2d_run`).
     pub blit_wfi: bool,
+    /// `instr_cache_size`: how many 128-byte units of a compute kernel `CP_LOAD_STATE6` preloads.
+    pub instr_cache_size: u32,
+    /// `raw_magic_regs`: (register, value) pairs Mesa writes before any work (computerator `cs_restore_emit`).
+    pub magic_raw: &'static [(u32, u32)],
 }
 
 impl Chip {
@@ -23,6 +27,21 @@ impl Chip {
     pub const A615: Chip = Chip {
         ccu_color_offset: 64 * 1024,
         blit_wfi: true,
+        instr_cache_size: 64,
+        magic_raw: &[
+            (REG_A6XX_PC_MODE_CNTL, 0x1f),
+            (REG_A6XX_PC_POWER_CNTL, 0),
+            (REG_A6XX_VFD_POWER_CNTL, 0),
+            (REG_A6XX_TPL1_DBG_ECO_CNTL, 0x0010_8000),
+            (REG_A6XX_GRAS_DBG_ECO_CNTL, 0x0000_0880),
+            (REG_A6XX_SP_CHICKEN_BITS, 0x0000_0430),
+            (REG_A6XX_SP_DBG_ECO_CNTL, 0),
+            (REG_A6XX_HLSQ_DBG_ECO_CNTL, 0x0008_0000),
+            (REG_A6XX_VPC_DBG_ECO_CNTL, 0),
+            (REG_A6XX_UCHE_UNKNOWN_0E12, 0x1),
+            (REG_A6XX_RB_RBP_CNTL, 0x1),
+            (REG_A6XX_RB_DBG_ECO_CNTL, 0x0410_0000),
+        ],
     };
 }
 
@@ -91,6 +110,8 @@ pub enum BlitError {
     Misaligned,
     /// Wider or taller than 16384 pixels, or a pitch of 2 MiB or more: beyond the 2D engine's fields.
     TooLarge,
+    /// A format the operation doesn't take (the compute kernels: 32-bit pixels only).
+    Format,
 }
 
 impl core::fmt::Display for BlitError {
@@ -100,6 +121,7 @@ impl core::fmt::Display for BlitError {
             BlitError::OutOfBounds => "rectangle outside the surface",
             BlitError::Misaligned => "surface address or pitch misaligned",
             BlitError::TooLarge => "surface too large for the 2D engine",
+            BlitError::Format => "pixel format not supported by this operation",
         })
     }
 }
@@ -109,7 +131,7 @@ impl core::error::Error for BlitError {}
 const MAX_DIM: u32 = 0x4000; // GRAS_A2D_DEST_TL/BR: 14-bit coordinates
 const MAX_PITCH: u32 = 0x20_0000; // TPL1_A2D_SRC_TEXTURE_PITCH: 15 bits of pitch >> 6
 
-fn check_surface(s: &Surface) -> Result<(), BlitError> {
+pub(crate) fn check_surface(s: &Surface) -> Result<(), BlitError> {
     if s.w > MAX_DIM || s.h > MAX_DIM || s.pitch >= MAX_PITCH {
         return Err(BlitError::TooLarge);
     }
@@ -283,9 +305,11 @@ impl Blitter {
         Ok(())
     }
 
-    /// `emit_setup`: clean + invalidate the CCU (`fd6_emit_flushes`), `CP_SET_MARKER(RM6_BLIT2DSCALE)`, and the
+    /// `emit_setup` (after a UCHE invalidate): clean + invalidate the CCU (`fd6_emit_flushes`), `CP_SET_MARKER(RM6_BLIT2DSCALE)`, and the
     /// sysmem CCU layout the 2D engine needs (`fd6_emit_gmem_cache_cntl(gmem = false)`, a6xx branch).
     fn setup(&self, cb: &mut CmdBuf) {
+        // the source may come from the CPU: drop stale UCHE lines (Mesa does this at the start of a batch)
+        cb.event_write(CACHE_INVALIDATE);
         // a6xx fd_gpu_events: FD_CCU_CLEAN_COLOR/DEPTH are the *_TS events and need an address.
         cb.event_write_ts(PC_CCU_FLUSH_COLOR_TS, self.scratch, 0);
         cb.event_write_ts(PC_CCU_FLUSH_DEPTH_TS, self.scratch, 0);

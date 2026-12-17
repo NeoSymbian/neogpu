@@ -364,10 +364,56 @@ pub const CCU_CACHE_SIZE_QUARTER: u32 = 0x2;
 pub const CCU_CACHE_SIZE_EIGHTH: u32 = 0x3;
 pub const CCU_CACHE_SIZE_THREE_QUARTER: u32 = 0x3;
 
+// enum a3xx_threadmode
+pub const MULTI: u32 = 0x0;
+pub const SINGLE: u32 = 0x1;
+
+// enum a6xx_threadsize
+pub const THREAD64: u32 = 0x0;
+pub const THREAD128: u32 = 0x1;
+
+// enum a6xx_const_ram_mode
+pub const CONSTLEN_128: u32 = 0x0;
+pub const CONSTLEN_192: u32 = 0x1;
+pub const CONSTLEN_256: u32 = 0x2;
+pub const CONSTLEN_512: u32 = 0x3;
+
+// enum a6xx_isam_mode
+pub const ISAMMODE_CL: u32 = 0x1;
+pub const ISAMMODE_GL: u32 = 0x2;
+
 // enum a6xx_sp_a2d_output_ifmt_type
 pub const OUTPUT_IFMT_2D_FLOAT: u32 = 0x0;
 pub const OUTPUT_IFMT_2D_SINT: u32 = 0x1;
 pub const OUTPUT_IFMT_2D_UINT: u32 = 0x2;
+
+// enum a6xx_state_type
+pub const ST6_SHADER: u32 = 0x0;
+pub const ST6_CONSTANTS: u32 = 0x1;
+pub const ST6_UBO: u32 = 0x2;
+pub const ST6_UAV: u32 = 0x3;
+
+// enum a6xx_state_src
+pub const SS6_DIRECT: u32 = 0x0;
+pub const SS6_BINDLESS: u32 = 0x1;
+pub const SS6_INDIRECT: u32 = 0x2;
+pub const SS6_UBO: u32 = 0x3;
+
+// enum a6xx_state_block
+pub const SB6_VS_TEX: u32 = 0x0;
+pub const SB6_HS_TEX: u32 = 0x1;
+pub const SB6_DS_TEX: u32 = 0x2;
+pub const SB6_GS_TEX: u32 = 0x3;
+pub const SB6_FS_TEX: u32 = 0x4;
+pub const SB6_CS_TEX: u32 = 0x5;
+pub const SB6_VS_SHADER: u32 = 0x8;
+pub const SB6_HS_SHADER: u32 = 0x9;
+pub const SB6_DS_SHADER: u32 = 0xa;
+pub const SB6_GS_SHADER: u32 = 0xb;
+pub const SB6_FS_SHADER: u32 = 0xc;
+pub const SB6_CS_SHADER: u32 = 0xd;
+pub const SB6_UAV: u32 = 0xe;
+pub const SB6_CS_UAV: u32 = 0xf;
 
 // enum cp_cond_function
 pub const WRITE_ALWAYS: u32 = 0x0;
@@ -1027,6 +1073,9 @@ pub const fn A6XX_GRAS_A2D_SCISSOR_BR_X(v: u32) -> u32 {
 pub const fn A6XX_GRAS_A2D_SCISSOR_BR_Y(v: u32) -> u32 {
     (v << 16) & 0x3fff0000
 }
+pub const REG_A6XX_GRAS_DBG_ECO_CNTL: u32 = 0x8600;
+pub const A6XX_GRAS_DBG_ECO_CNTL_UNK7: u32 = 0x00000080;
+pub const A6XX_GRAS_DBG_ECO_CNTL_LRZCACHELOCKDIS: u32 = 0x00000800;
 pub const REG_A6XX_RB_A2D_BLT_CNTL: u32 = 0x8c00;
 /// Bits 2:0 (a6xx_rotation).
 pub const fn A6XX_RB_A2D_BLT_CNTL_ROTATE(v: u32) -> u32 {
@@ -1143,6 +1192,7 @@ pub const REG_A6XX_RB_A2D_CLEAR_COLOR_DW0: u32 = 0x8c2c;
 pub const REG_A6XX_RB_A2D_CLEAR_COLOR_DW1: u32 = 0x8c2d;
 pub const REG_A6XX_RB_A2D_CLEAR_COLOR_DW2: u32 = 0x8c2e;
 pub const REG_A6XX_RB_A2D_CLEAR_COLOR_DW3: u32 = 0x8c2f;
+pub const REG_A6XX_RB_RBP_CNTL: u32 = 0x8e01;
 pub const REG_A6XX_RB_DBG_ECO_CNTL: u32 = 0x8e04;
 pub const REG_A6XX_RB_CCU_CNTL: u32 = 0x8e07;
 pub const A6XX_RB_CCU_CNTL_GMEM_FAST_CLEAR_DISABLE: u32 = 0x00000001;
@@ -1171,6 +1221,168 @@ pub const fn A6XX_RB_CCU_CNTL_COLOR_CACHE_SIZE(v: u32) -> u32 {
 pub const fn A6XX_RB_CCU_CNTL_COLOR_OFFSET(v: u32) -> u32 {
     ((v >> 12) << 23) & 0xff800000
 }
+pub const REG_A6XX_VPC_DBG_ECO_CNTL: u32 = 0x9600;
+pub const REG_A6XX_PC_MODE_CNTL: u32 = 0x9804;
+/// Bits 4:0 (uint).
+pub const fn A6XX_PC_MODE_CNTL_COUNT1(v: u32) -> u32 {
+    v & 0x0000001f
+}
+pub const A6XX_PC_MODE_CNTL_UNK5: u32 = 0x00000020;
+pub const A6XX_PC_MODE_CNTL_UNK6: u32 = 0x00000040;
+pub const A6XX_PC_MODE_CNTL_UNK7: u32 = 0x00000080;
+pub const REG_A6XX_PC_POWER_CNTL: u32 = 0x9805;
+/// Bits 2:0.
+pub const fn A6XX_PC_POWER_CNTL(v: u32) -> u32 {
+    v & 0x00000007
+}
+pub const REG_A6XX_VFD_POWER_CNTL: u32 = 0xa0f8;
+/// Bits 2:0.
+pub const fn A6XX_VFD_POWER_CNTL(v: u32) -> u32 {
+    v & 0x00000007
+}
+pub const REG_A6XX_SP_CS_CNTL_0: u32 = 0xa9b0;
+/// Bits 0:0 (a3xx_threadmode).
+pub const fn A6XX_SP_CS_CNTL_0_THREADMODE(v: u32) -> u32 {
+    v & 0x00000001
+}
+/// Bits 6:1 (uint).
+pub const fn A6XX_SP_CS_CNTL_0_HALFREGFOOTPRINT(v: u32) -> u32 {
+    (v << 1) & 0x0000007e
+}
+/// Bits 12:7 (uint).
+pub const fn A6XX_SP_CS_CNTL_0_FULLREGFOOTPRINT(v: u32) -> u32 {
+    (v << 7) & 0x00001f80
+}
+/// Bits 19:13 (uint).
+pub const fn A6XX_SP_CS_CNTL_0_BRANCHSTACK(v: u32) -> u32 {
+    (v << 13) & 0x000fe000
+}
+/// Bits 20:20 (a6xx_threadsize).
+pub const fn A6XX_SP_CS_CNTL_0_THREADSIZE(v: u32) -> u32 {
+    (v << 20) & 0x00100000
+}
+pub const A6XX_SP_CS_CNTL_0_UNK21: u32 = 0x00200000;
+pub const A6XX_SP_CS_CNTL_0_COMPUTERRMODEEN: u32 = 0x00400000;
+pub const A6XX_SP_CS_CNTL_0_EARLYPREAMBLE: u32 = 0x00800000;
+pub const A6XX_SP_CS_CNTL_0_MERGEDREGS: u32 = 0x80000000;
+pub const REG_A6XX_SP_CS_CNTL_1: u32 = 0xa9b1;
+/// Bits 4:0 (uint).
+pub const fn A6XX_SP_CS_CNTL_1_SHARED_SIZE(v: u32) -> u32 {
+    v & 0x0000001f
+}
+/// Bits 6:5 (a6xx_const_ram_mode).
+pub const fn A6XX_SP_CS_CNTL_1_CONSTANTRAMMODE(v: u32) -> u32 {
+    (v << 5) & 0x00000060
+}
+pub const A6XX_SP_CS_CNTL_1_ALT_LM_ENCODE: u32 = 0x04000000;
+pub const REG_A6XX_SP_CS_BOOLEAN_CF_MASK: u32 = 0xa9b2;
+/// Bits 31:0 (hex).
+pub const fn A6XX_SP_CS_BOOLEAN_CF_MASK(v: u32) -> u32 {
+    v
+}
+pub const REG_A6XX_SP_CS_PROGRAM_COUNTER_OFFSET: u32 = 0xa9b3;
+/// Bits 31:0 (uint).
+pub const fn A6XX_SP_CS_PROGRAM_COUNTER_OFFSET(v: u32) -> u32 {
+    v
+}
+pub const REG_A6XX_SP_CS_BASE: u32 = 0xa9b4;
+pub const REG_A6XX_SP_CS_PVT_MEM_PARAM: u32 = 0xa9b6;
+/// Bits 7:0.
+pub const fn A6XX_SP_CS_PVT_MEM_PARAM_MEMSIZEPERITEM(v: u32) -> u32 {
+    (v >> 9) & 0x000000ff
+}
+/// Bits 31:24.
+pub const fn A6XX_SP_CS_PVT_MEM_PARAM_HWSTACKSIZEPERTHREAD(v: u32) -> u32 {
+    (v << 24) & 0xff000000
+}
+pub const REG_A6XX_SP_CS_PVT_MEM_BASE: u32 = 0xa9b7;
+pub const REG_A6XX_SP_CS_PVT_MEM_SIZE: u32 = 0xa9b9;
+/// Bits 17:0.
+pub const fn A6XX_SP_CS_PVT_MEM_SIZE_TOTALPVTMEMSIZE(v: u32) -> u32 {
+    (v >> 12) & 0x0003ffff
+}
+pub const A6XX_SP_CS_PVT_MEM_SIZE_PERWAVEMEMLAYOUT: u32 = 0x80000000;
+pub const REG_A6XX_SP_CS_TSIZE: u32 = 0xa9ba;
+/// Bits 7:0 (uint).
+pub const fn A6XX_SP_CS_TSIZE(v: u32) -> u32 {
+    v & 0x000000ff
+}
+pub const REG_A6XX_SP_CS_CONFIG: u32 = 0xa9bb;
+pub const A6XX_SP_CS_CONFIG_BINDLESS_TEX: u32 = 0x00000001;
+pub const A6XX_SP_CS_CONFIG_BINDLESS_SAMP: u32 = 0x00000002;
+pub const A6XX_SP_CS_CONFIG_BINDLESS_UAV: u32 = 0x00000004;
+pub const A6XX_SP_CS_CONFIG_BINDLESS_UBO: u32 = 0x00000008;
+pub const A6XX_SP_CS_CONFIG_ENABLED: u32 = 0x00000100;
+/// Bits 16:9 (uint).
+pub const fn A6XX_SP_CS_CONFIG_NTEX(v: u32) -> u32 {
+    (v << 9) & 0x0001fe00
+}
+/// Bits 21:17 (uint).
+pub const fn A6XX_SP_CS_CONFIG_NSAMP(v: u32) -> u32 {
+    (v << 17) & 0x003e0000
+}
+/// Bits 28:22 (uint).
+pub const fn A6XX_SP_CS_CONFIG_NUAV(v: u32) -> u32 {
+    (v << 22) & 0x1fc00000
+}
+pub const REG_A6XX_SP_CS_INSTR_SIZE: u32 = 0xa9bc;
+/// Bits 27:0 (uint).
+pub const fn A6XX_SP_CS_INSTR_SIZE(v: u32) -> u32 {
+    v & 0x0fffffff
+}
+pub const REG_A6XX_SP_CS_PVT_MEM_STACK_OFFSET: u32 = 0xa9bd;
+/// Bits 18:0.
+pub const fn A6XX_SP_CS_PVT_MEM_STACK_OFFSET_OFFSET(v: u32) -> u32 {
+    (v >> 11) & 0x0007ffff
+}
+pub const REG_A6XX_SP_CS_HYSTERESIS: u32 = 0xa9be;
+/// Bits 31:0 (a6xx_sp_xs_hysteresis).
+pub const fn A6XX_SP_CS_HYSTERESIS(v: u32) -> u32 {
+    v
+}
+pub const REG_A6XX_SP_CS_WIE_CNTL_0: u32 = 0xa9c2;
+/// Bits 7:0 (a3xx_regid).
+pub const fn A6XX_SP_CS_WIE_CNTL_0_WGIDCONSTID(v: u32) -> u32 {
+    v & 0x000000ff
+}
+/// Bits 15:8 (a3xx_regid).
+pub const fn A6XX_SP_CS_WIE_CNTL_0_WGSIZECONSTID(v: u32) -> u32 {
+    (v << 8) & 0x0000ff00
+}
+/// Bits 23:16 (a3xx_regid).
+pub const fn A6XX_SP_CS_WIE_CNTL_0_WGOFFSETCONSTID(v: u32) -> u32 {
+    (v << 16) & 0x00ff0000
+}
+/// Bits 31:24 (a3xx_regid).
+pub const fn A6XX_SP_CS_WIE_CNTL_0_LOCALIDREGID(v: u32) -> u32 {
+    (v << 24) & 0xff000000
+}
+pub const REG_A6XX_SP_CS_WIE_CNTL_1: u32 = 0xa9c3;
+/// Bits 7:0 (a3xx_regid).
+pub const fn A6XX_SP_CS_WIE_CNTL_1_LINEARLOCALIDREGID(v: u32) -> u32 {
+    v & 0x000000ff
+}
+pub const A6XX_SP_CS_WIE_CNTL_1_SINGLE_SP_CORE: u32 = 0x00000100;
+/// Bits 9:9 (a6xx_threadsize).
+pub const fn A6XX_SP_CS_WIE_CNTL_1_THREADSIZE(v: u32) -> u32 {
+    (v << 9) & 0x00000200
+}
+pub const A6XX_SP_CS_WIE_CNTL_1_THREADSIZE_SCALAR: u32 = 0x00000400;
+pub const REG_A6XX_SP_CS_SAMPLER_BASE: u32 = 0xa9e2;
+pub const REG_A6XX_SP_CS_TEXMEMOBJ_BASE: u32 = 0xa9e6;
+pub const REG_A6XX_SP_CS_UAV_BASE: u32 = 0xa9f2;
+pub const REG_A6XX_SP_CS_USIZE: u32 = 0xaa00;
+/// Bits 6:0 (uint).
+pub const fn A6XX_SP_CS_USIZE(v: u32) -> u32 {
+    v & 0x0000007f
+}
+pub const REG_A6XX_SP_MODE_CNTL: u32 = 0xab00;
+pub const A6XX_SP_MODE_CNTL_CONSTANT_DEMOTION_ENABLE: u32 = 0x00000001;
+/// Bits 2:1 (a6xx_isam_mode).
+pub const fn A6XX_SP_MODE_CNTL_ISAMMODE(v: u32) -> u32 {
+    (v << 1) & 0x00000006
+}
+pub const A6XX_SP_MODE_CNTL_SHARED_CONSTS_ENABLE: u32 = 0x00000008;
 pub const REG_A6XX_SP_A2D_OUTPUT_INFO: u32 = 0xacc0;
 pub const A6XX_SP_A2D_OUTPUT_INFO_HALF_PRECISION: u32 = 0x00000001;
 /// Bits 2:1 (a6xx_sp_a2d_output_ifmt_type).
@@ -1186,6 +1398,11 @@ pub const A6XX_SP_A2D_OUTPUT_INFO_SRGB: u32 = 0x00000800;
 pub const fn A6XX_SP_A2D_OUTPUT_INFO_MASK(v: u32) -> u32 {
     (v << 12) & 0x0000f000
 }
+pub const REG_A6XX_SP_DBG_ECO_CNTL: u32 = 0xae00;
+pub const REG_A6XX_SP_CHICKEN_BITS: u32 = 0xae03;
+pub const A6XX_SP_CHICKEN_BITS_EOLM_ENABLE: u32 = 0x00000002;
+pub const REG_A6XX_SP_NC_MODE_CNTL_2: u32 = 0xae04;
+pub const A6XX_SP_NC_MODE_CNTL_2_F16_NO_INF: u32 = 0x00000008;
 pub const REG_A6XX_TPL1_A2D_SRC_TEXTURE_INFO: u32 = 0xb4c0;
 /// Bits 7:0 (a6xx_format).
 pub const fn A6XX_TPL1_A2D_SRC_TEXTURE_INFO_COLOR_FORMAT(v: u32) -> u32 {
@@ -1249,6 +1466,123 @@ pub const REG_A6XX_TPL1_A2D_SRC_TEXTURE_FLAG_PITCH: u32 = 0xb4cc;
 pub const fn A6XX_TPL1_A2D_SRC_TEXTURE_FLAG_PITCH(v: u32) -> u32 {
     (v >> 6) & 0x000000ff
 }
+pub const REG_A6XX_TPL1_DBG_ECO_CNTL: u32 = 0xb600;
+pub const A6XX_TPL1_DBG_ECO_CNTL_LINEAR_MIPMAP_FALLBACK_IN_BLOCKS: u32 = 0x02000000;
+pub const REG_A6XX_TPL1_DBG_ECO_CNTL1: u32 = 0xb602;
+pub const A6XX_TPL1_DBG_ECO_CNTL1_TP_UBWC_FLAG_HINT: u32 = 0x00040000;
+pub const REG_A6XX_SP_CS_CONST_CONFIG: u32 = 0xb987;
+/// Bits 7:0 (uint).
+pub const fn A6XX_SP_CS_CONST_CONFIG_CONSTLEN(v: u32) -> u32 {
+    (v >> 2) & 0x000000ff
+}
+pub const A6XX_SP_CS_CONST_CONFIG_ENABLED: u32 = 0x00000100;
+pub const REG_A6XX_SP_CS_NDRANGE_0: u32 = 0xb990;
+/// Bits 1:0 (uint).
+pub const fn A6XX_SP_CS_NDRANGE_0_KERNELDIM(v: u32) -> u32 {
+    v & 0x00000003
+}
+/// Bits 11:2 (uint).
+pub const fn A6XX_SP_CS_NDRANGE_0_LOCALSIZEX(v: u32) -> u32 {
+    (v << 2) & 0x00000ffc
+}
+/// Bits 21:12 (uint).
+pub const fn A6XX_SP_CS_NDRANGE_0_LOCALSIZEY(v: u32) -> u32 {
+    (v << 12) & 0x003ff000
+}
+/// Bits 31:22 (uint).
+pub const fn A6XX_SP_CS_NDRANGE_0_LOCALSIZEZ(v: u32) -> u32 {
+    (v << 22) & 0xffc00000
+}
+pub const REG_A6XX_SP_CS_NDRANGE_1: u32 = 0xb991;
+/// Bits 31:0 (uint).
+pub const fn A6XX_SP_CS_NDRANGE_1_GLOBALSIZE_X(v: u32) -> u32 {
+    v
+}
+pub const REG_A6XX_SP_CS_NDRANGE_2: u32 = 0xb992;
+/// Bits 31:0 (uint).
+pub const fn A6XX_SP_CS_NDRANGE_2_GLOBALOFF_X(v: u32) -> u32 {
+    v
+}
+pub const REG_A6XX_SP_CS_NDRANGE_3: u32 = 0xb993;
+/// Bits 31:0 (uint).
+pub const fn A6XX_SP_CS_NDRANGE_3_GLOBALSIZE_Y(v: u32) -> u32 {
+    v
+}
+pub const REG_A6XX_SP_CS_NDRANGE_4: u32 = 0xb994;
+/// Bits 31:0 (uint).
+pub const fn A6XX_SP_CS_NDRANGE_4_GLOBALOFF_Y(v: u32) -> u32 {
+    v
+}
+pub const REG_A6XX_SP_CS_NDRANGE_5: u32 = 0xb995;
+/// Bits 31:0 (uint).
+pub const fn A6XX_SP_CS_NDRANGE_5_GLOBALSIZE_Z(v: u32) -> u32 {
+    v
+}
+pub const REG_A6XX_SP_CS_NDRANGE_6: u32 = 0xb996;
+/// Bits 31:0 (uint).
+pub const fn A6XX_SP_CS_NDRANGE_6_GLOBALOFF_Z(v: u32) -> u32 {
+    v
+}
+pub const REG_A6XX_SP_CS_CONST_CONFIG_0: u32 = 0xb997;
+/// Bits 7:0 (a3xx_regid).
+pub const fn A6XX_SP_CS_CONST_CONFIG_0_WGIDCONSTID(v: u32) -> u32 {
+    v & 0x000000ff
+}
+/// Bits 15:8 (a3xx_regid).
+pub const fn A6XX_SP_CS_CONST_CONFIG_0_WGSIZECONSTID(v: u32) -> u32 {
+    (v << 8) & 0x0000ff00
+}
+/// Bits 23:16 (a3xx_regid).
+pub const fn A6XX_SP_CS_CONST_CONFIG_0_WGOFFSETCONSTID(v: u32) -> u32 {
+    (v << 16) & 0x00ff0000
+}
+/// Bits 31:24 (a3xx_regid).
+pub const fn A6XX_SP_CS_CONST_CONFIG_0_LOCALIDREGID(v: u32) -> u32 {
+    (v << 24) & 0xff000000
+}
+pub const REG_A6XX_SP_CS_WGE_CNTL: u32 = 0xb998;
+/// Bits 7:0 (a3xx_regid).
+pub const fn A6XX_SP_CS_WGE_CNTL_LINEARLOCALIDREGID(v: u32) -> u32 {
+    v & 0x000000ff
+}
+pub const A6XX_SP_CS_WGE_CNTL_SINGLE_SP_CORE: u32 = 0x00000100;
+/// Bits 9:9 (a6xx_threadsize).
+pub const fn A6XX_SP_CS_WGE_CNTL_THREADSIZE(v: u32) -> u32 {
+    (v << 9) & 0x00000200
+}
+pub const A6XX_SP_CS_WGE_CNTL_THREADSIZE_SCALAR: u32 = 0x00000400;
+pub const REG_A6XX_SP_CS_KERNEL_GROUP_X: u32 = 0xb999;
+pub const REG_A6XX_SP_CS_KERNEL_GROUP_Y: u32 = 0xb99a;
+pub const REG_A6XX_SP_CS_KERNEL_GROUP_Z: u32 = 0xb99b;
+pub const REG_A6XX_HLSQ_CS_CTRL_REG1: u32 = 0xb9d0;
+/// Bits 4:0 (uint).
+pub const fn A6XX_HLSQ_CS_CTRL_REG1_SHARED_SIZE(v: u32) -> u32 {
+    v & 0x0000001f
+}
+/// Bits 6:5 (a6xx_const_ram_mode).
+pub const fn A6XX_HLSQ_CS_CTRL_REG1_CONSTANTRAMMODE(v: u32) -> u32 {
+    (v << 5) & 0x00000060
+}
+pub const REG_A6XX_SP_UPDATE_CNTL: u32 = 0xbb08;
+pub const A6XX_SP_UPDATE_CNTL_VS_STATE: u32 = 0x00000001;
+pub const A6XX_SP_UPDATE_CNTL_HS_STATE: u32 = 0x00000002;
+pub const A6XX_SP_UPDATE_CNTL_DS_STATE: u32 = 0x00000004;
+pub const A6XX_SP_UPDATE_CNTL_GS_STATE: u32 = 0x00000008;
+pub const A6XX_SP_UPDATE_CNTL_FS_STATE: u32 = 0x00000010;
+pub const A6XX_SP_UPDATE_CNTL_CS_STATE: u32 = 0x00000020;
+pub const A6XX_SP_UPDATE_CNTL_CS_UAV: u32 = 0x00000040;
+pub const A6XX_SP_UPDATE_CNTL_GFX_UAV: u32 = 0x00000080;
+pub const A6XX_SP_UPDATE_CNTL_CS_SHARED_CONST: u32 = 0x00080000;
+pub const A6XX_SP_UPDATE_CNTL_GFX_SHARED_CONST: u32 = 0x00000100;
+/// Bits 13:9 (hex).
+pub const fn A6XX_SP_UPDATE_CNTL_CS_BINDLESS(v: u32) -> u32 {
+    (v << 9) & 0x00003e00
+}
+/// Bits 18:14 (hex).
+pub const fn A6XX_SP_UPDATE_CNTL_GFX_BINDLESS(v: u32) -> u32 {
+    (v << 14) & 0x0007c000
+}
+pub const REG_A6XX_HLSQ_DBG_ECO_CNTL: u32 = 0xbe04;
 pub const REG_A6XX_CP_EVENT_START: u32 = 0xd600;
 /// Bits 7:0.
 pub const fn A6XX_CP_EVENT_START_STATE_ID(v: u32) -> u32 {
@@ -1271,6 +1605,38 @@ pub const fn A6XX_CP_2D_EVENT_END_STATE_ID(v: u32) -> u32 {
 }
 
 // PM4 packet payloads (dword index in the name)
+// CP_LOAD_STATE6
+// dword 0
+/// Bits 13:0 (uint).
+pub const fn CP_LOAD_STATE6_0_DST_OFF(v: u32) -> u32 {
+    v & 0x00003fff
+}
+/// Bits 15:14 (a6xx_state_type).
+pub const fn CP_LOAD_STATE6_0_STATE_TYPE(v: u32) -> u32 {
+    (v << 14) & 0x0000c000
+}
+/// Bits 17:16 (a6xx_state_src).
+pub const fn CP_LOAD_STATE6_0_STATE_SRC(v: u32) -> u32 {
+    (v << 16) & 0x00030000
+}
+/// Bits 21:18 (a6xx_state_block).
+pub const fn CP_LOAD_STATE6_0_STATE_BLOCK(v: u32) -> u32 {
+    (v << 18) & 0x003c0000
+}
+/// Bits 31:22 (uint).
+pub const fn CP_LOAD_STATE6_0_NUM_UNIT(v: u32) -> u32 {
+    (v << 22) & 0xffc00000
+}
+// dword 1
+/// Bits 31:2.
+pub const fn CP_LOAD_STATE6_1_EXT_SRC_ADDR(v: u32) -> u32 {
+    ((v >> 2) << 2) & 0xfffffffc
+}
+// dword 2
+/// Bits 31:0.
+pub const fn CP_LOAD_STATE6_2_EXT_SRC_ADDR_HI(v: u32) -> u32 {
+    v
+}
 // CP_SET_DRAW_STATE
 // CP_REG_RMW
 // dword 0
@@ -1384,6 +1750,22 @@ pub const fn CP_BLIT_4_DST_X2(v: u32) -> u32 {
 /// Bits 29:16 (uint).
 pub const fn CP_BLIT_4_DST_Y2(v: u32) -> u32 {
     (v << 16) & 0x3fff0000
+}
+// CP_EXEC_CS
+// dword 1
+/// Bits 31:0 (uint).
+pub const fn CP_EXEC_CS_1_NGROUPS_X(v: u32) -> u32 {
+    v
+}
+// dword 2
+/// Bits 31:0 (uint).
+pub const fn CP_EXEC_CS_2_NGROUPS_Y(v: u32) -> u32 {
+    v
+}
+// dword 3
+/// Bits 31:0 (uint).
+pub const fn CP_EXEC_CS_3_NGROUPS_Z(v: u32) -> u32 {
+    v
 }
 // CP_SET_MARKER
 // dword 0
@@ -1695,6 +2077,7 @@ pub const REG_NAMES: &[(u32, &str)] = &[
     (0x8409, "GRAS_A2D_UNKNOWN_8409"),
     (0x840a, "GRAS_A2D_SCISSOR_TL"),
     (0x840b, "GRAS_A2D_SCISSOR_BR"),
+    (0x8600, "GRAS_DBG_ECO_CNTL"),
     (0x8c00, "RB_A2D_BLT_CNTL"),
     (0x8c01, "RB_A2D_PIXEL_CNTL"),
     (0x8c17, "RB_A2D_DEST_BUFFER_INFO"),
@@ -1716,9 +2099,42 @@ pub const REG_NAMES: &[(u32, &str)] = &[
     (0x8c2d, "RB_A2D_CLEAR_COLOR_DW1"),
     (0x8c2e, "RB_A2D_CLEAR_COLOR_DW2"),
     (0x8c2f, "RB_A2D_CLEAR_COLOR_DW3"),
+    (0x8e01, "RB_RBP_CNTL"),
     (0x8e04, "RB_DBG_ECO_CNTL"),
     (0x8e07, "RB_CCU_CNTL"),
+    (0x9600, "VPC_DBG_ECO_CNTL"),
+    (0x9804, "PC_MODE_CNTL"),
+    (0x9805, "PC_POWER_CNTL"),
+    (0xa0f8, "VFD_POWER_CNTL"),
+    (0xa9b0, "SP_CS_CNTL_0"),
+    (0xa9b1, "SP_CS_CNTL_1"),
+    (0xa9b2, "SP_CS_BOOLEAN_CF_MASK"),
+    (0xa9b3, "SP_CS_PROGRAM_COUNTER_OFFSET"),
+    (0xa9b4, "SP_CS_BASE"),
+    (0xa9b5, "SP_CS_BASE_HI"),
+    (0xa9b6, "SP_CS_PVT_MEM_PARAM"),
+    (0xa9b7, "SP_CS_PVT_MEM_BASE"),
+    (0xa9b8, "SP_CS_PVT_MEM_BASE_HI"),
+    (0xa9b9, "SP_CS_PVT_MEM_SIZE"),
+    (0xa9ba, "SP_CS_TSIZE"),
+    (0xa9bb, "SP_CS_CONFIG"),
+    (0xa9bc, "SP_CS_INSTR_SIZE"),
+    (0xa9bd, "SP_CS_PVT_MEM_STACK_OFFSET"),
+    (0xa9be, "SP_CS_HYSTERESIS"),
+    (0xa9c2, "SP_CS_WIE_CNTL_0"),
+    (0xa9c3, "SP_CS_WIE_CNTL_1"),
+    (0xa9e2, "SP_CS_SAMPLER_BASE"),
+    (0xa9e3, "SP_CS_SAMPLER_BASE_HI"),
+    (0xa9e6, "SP_CS_TEXMEMOBJ_BASE"),
+    (0xa9e7, "SP_CS_TEXMEMOBJ_BASE_HI"),
+    (0xa9f2, "SP_CS_UAV_BASE"),
+    (0xa9f3, "SP_CS_UAV_BASE_HI"),
+    (0xaa00, "SP_CS_USIZE"),
+    (0xab00, "SP_MODE_CNTL"),
     (0xacc0, "SP_A2D_OUTPUT_INFO"),
+    (0xae00, "SP_DBG_ECO_CNTL"),
+    (0xae03, "SP_CHICKEN_BITS"),
+    (0xae04, "SP_NC_MODE_CNTL_2"),
     (0xb4c0, "TPL1_A2D_SRC_TEXTURE_INFO"),
     (0xb4c1, "TPL1_A2D_SRC_TEXTURE_SIZE"),
     (0xb4c2, "TPL1_A2D_SRC_TEXTURE_BASE"),
@@ -1732,6 +2148,24 @@ pub const REG_NAMES: &[(u32, &str)] = &[
     (0xb4ca, "TPL1_A2D_SRC_TEXTURE_FLAG_BASE"),
     (0xb4cb, "TPL1_A2D_SRC_TEXTURE_FLAG_BASE_HI"),
     (0xb4cc, "TPL1_A2D_SRC_TEXTURE_FLAG_PITCH"),
+    (0xb600, "TPL1_DBG_ECO_CNTL"),
+    (0xb602, "TPL1_DBG_ECO_CNTL1"),
+    (0xb987, "SP_CS_CONST_CONFIG"),
+    (0xb990, "SP_CS_NDRANGE_0"),
+    (0xb991, "SP_CS_NDRANGE_1"),
+    (0xb992, "SP_CS_NDRANGE_2"),
+    (0xb993, "SP_CS_NDRANGE_3"),
+    (0xb994, "SP_CS_NDRANGE_4"),
+    (0xb995, "SP_CS_NDRANGE_5"),
+    (0xb996, "SP_CS_NDRANGE_6"),
+    (0xb997, "SP_CS_CONST_CONFIG_0"),
+    (0xb998, "SP_CS_WGE_CNTL"),
+    (0xb999, "SP_CS_KERNEL_GROUP_X"),
+    (0xb99a, "SP_CS_KERNEL_GROUP_Y"),
+    (0xb99b, "SP_CS_KERNEL_GROUP_Z"),
+    (0xb9d0, "HLSQ_CS_CTRL_REG1"),
+    (0xbb08, "SP_UPDATE_CNTL"),
+    (0xbe04, "HLSQ_DBG_ECO_CNTL"),
     (0xd600, "CP_EVENT_START"),
     (0xd601, "CP_EVENT_END"),
     (0xd700, "CP_2D_EVENT_START"),

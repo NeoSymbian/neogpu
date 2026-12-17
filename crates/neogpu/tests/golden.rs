@@ -142,3 +142,52 @@ fn cp_helpers() {
     cb.pkt7(adreno_regs::CP_NOP, &[]);
     check("cp_helpers", &cb);
 }
+
+fn compute() -> neogpu::Compute {
+    neogpu::Compute::new(Chip::A615, 0x1_0000_8000, SCRATCH)
+}
+
+#[test]
+fn blend_xrgb() {
+    let mut cb = CmdBuf::new();
+    let a = Surface {
+        iova: 0x1_0040_0000,
+        ..FB
+    };
+    compute().blend(&mut cb, &a, &FB, &FB, 96).unwrap();
+    check("blend_xrgb", &cb);
+}
+
+#[test]
+fn nv12_to_xrgb() {
+    let mut cb = CmdBuf::new();
+    let src = neogpu::Nv12 {
+        y: 0x1_0200_0000,
+        uv: 0x1_0230_0000,
+        y_pitch: 1088,
+        uv_pitch: 1088,
+        w: 1080,
+        h: 608,
+    };
+    let dst = Surface { h: 608, ..FB };
+    compute()
+        .nv12_to_xrgb(&mut cb, &src, &dst, neogpu::Matrix::Bt601)
+        .unwrap();
+    check("nv12_to_xrgb", &cb);
+}
+
+#[test]
+fn rotate_90() {
+    let mut cb = CmdBuf::new();
+    let src = Surface {
+        iova: 0x1_0040_0000,
+        pitch: 8640,
+        w: 2160,
+        h: 1080,
+        format: Format::Xrgb8888,
+    };
+    compute()
+        .rotate(&mut cb, &src, &FB, neogpu::Rotation::Deg90)
+        .unwrap();
+    check("rotate_90", &cb);
+}

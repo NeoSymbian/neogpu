@@ -1,3 +1,5 @@
+0x70460001  // pkt7 CP_EVENT_WRITE (0x46) len 1
+0x00000031  //   [0]
 0x70460004  // pkt7 CP_EVENT_WRITE (0x46) len 4
 0x4000001d  //   [0]
 0x00000f00  //   [1]

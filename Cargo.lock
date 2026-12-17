@@ -7,8 +7,29 @@ name = "adreno-regs"
 version = "0.1.0"
 
 [[package]]
+name = "e32"
+version = "0.1.0"
+source = "git+https://github.com/NeoSymbian/e32-rs?rev=3e54ea2559ac059f4a30c4cbcd8b028864fe391b#3e54ea2559ac059f4a30c4cbcd8b028864fe391b"
+dependencies = [
+ "e32-sys",
+ "linked_list_allocator",
+]
+
+[[package]]
+name = "e32-sys"
+version = "0.1.0"
+source = "git+https://github.com/NeoSymbian/e32-rs?rev=3e54ea2559ac059f4a30c4cbcd8b028864fe391b#3e54ea2559ac059f4a30c4cbcd8b028864fe391b"
+
+[[package]]
+name = "linked_list_allocator"
+version = "0.10.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2b23ac50abb8261cb38c6e2a7192d3302e0836dac1628f6a93b82b4fad185897"
+
+[[package]]
 name = "neogpu"
 version = "0.1.0"
 dependencies = [
  "adreno-regs",
+ "e32",
 ]
