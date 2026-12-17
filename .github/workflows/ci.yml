@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Host: fmt, clippy, the tests (incl. the golden command streams) and the no_std build; ARM: the crates for the
-# Symbian target. The toolchain (nightly + thumbv7em) comes from rust-toolchain.toml.
+# Symbian target, and the Symbian workspace (NEOGPUT.EXE). The toolchain (nightly + thumbv7em) comes from rust-toolchain.toml.
 name: ci
 on:
   push:
@@ -17,3 +17,6 @@ jobs:
       - run: cargo test
       - run: cargo build -p adreno-regs -p neogpu --target thumbv7em-none-eabihf
       - run: cargo arm -p adreno-regs -p neogpu && cargo clippy-arm -p adreno-regs -p neogpu -- -D warnings
+      # the Symbian workspace: NEOGPUT.EXE's staticlib (neogpu with its e32 backend)
+      - run: cargo fmt --all --check && cargo arm && cargo clippy-arm -- -D warnings
+        working-directory: symbian

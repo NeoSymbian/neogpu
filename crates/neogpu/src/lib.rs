@@ -1,15 +1,23 @@
 // SPDX-License-Identifier: Apache-2.0
-//! NeoSymbian's Adreno a6xx user-side driver core: a PM4 command-stream builder ([`CmdBuf`]) and a 2D blit planner
-//! ([`Blitter`]) that turns fills and copies of linear surfaces into the a6xx `CP_BLIT` register sequences Mesa uses.
-//! Pure logic, no device access: a [`Submit`] implementation (the e32 GPU binding, later) runs the result.
+//! NeoSymbian's Adreno a6xx user-side driver core: a PM4 command-stream builder ([`CmdBuf`]), a 2D blit planner
+//! ([`Blitter`]) that turns fills and copies of linear surfaces into the a6xx `CP_BLIT` register sequences Mesa uses,
+//! and fixed compute kernels ([`Compute`]: blend, NV12 → XRGB, quarter turns) exact to the CPU references
+//! ([`reference`]). Pure logic, no device access: a [`Submit`] implementation runs the result ([`e32gpu`] on the
+//! Symbian target, feature `e32`).
 #![no_std]
 
 extern crate alloc;
 
 mod blit;
+mod compute;
+#[cfg(feature = "e32")]
+pub mod e32gpu;
 mod pm4;
+pub mod reference;
+pub mod shaders;
 
 pub use blit::{BlitError, Blitter, Chip, Format, Rect, Surface};
+pub use compute::{Compute, Kernel, Matrix, Nv12, Rotation};
 pub use pm4::{CmdBuf, dump, odd_parity, pkt4_hdr, pkt7_hdr};
 
 /// A buffer object the command stream reads or writes, by the kernel's handle.

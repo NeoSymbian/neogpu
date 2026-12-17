@@ -16,7 +16,8 @@ from pathlib import Path
 
 CHIP = 6
 FILES = ["adreno_common.xml", "adreno_pm4.xml", "a6xx_enums.xml", "a6xx.xml"]
-# A6XX registers kept, by name prefix: CP, RBBM, UCHE, the 2D blitter and the CCU/RB setup the blitter needs.
+# A6XX registers kept, by name prefix: CP, RBBM, UCHE, the 2D blitter and the CCU/RB setup the blitter needs, the
+# compute state (SP_CS_*, the A6XX-only HLSQ_CS_*) and the A615's "magic" init registers Mesa writes before compute.
 REG_PREFIXES = (
     "CP_",
     "RBBM_",
@@ -27,8 +28,23 @@ REG_PREFIXES = (
     "SP_A2D_",
     "RB_CCU_CNTL",
     "RB_DBG_ECO_CNTL",
+    "SP_CS_",
+    "HLSQ_CS_",
+    "SP_MODE_CNTL",
+    "SP_UPDATE_CNTL",
+    "SP_NC_MODE_CNTL_2",
+    "SP_CHICKEN_BITS",
+    "SP_DBG_ECO_CNTL",
+    "PC_MODE_CNTL",
+    "PC_POWER_CNTL",
+    "VFD_POWER_CNTL",
+    "TPL1_DBG_ECO_CNTL",
+    "GRAS_DBG_ECO_CNTL",
+    "HLSQ_DBG_ECO_CNTL",
+    "VPC_DBG_ECO_CNTL",
+    "RB_RBP_CNTL",
 )
-REG_SKIP = ("PERFCTR", "PERFCOUNTER", "_PERF_")
+REG_SKIP = ("PERFCTR", "PERFCOUNTER", "_PERF_", "BINDLESS")
 # PM4 packet payload layouts kept (adreno_pm4.xml <domain>s).
 PACKETS = (
     "CP_MEM_WRITE",
@@ -40,6 +56,8 @@ PACKETS = (
     "CP_REG_TO_MEM",
     "CP_WAIT_REG_MEM",
     "CP_SET_DRAW_STATE",
+    "CP_LOAD_STATE6",
+    "CP_EXEC_CS",
 )
 # Enums kept even when no kept field uses them.
 ENUMS = ("adreno_pm4_packet_type", "adreno_pm4_type3_packets", "vgt_event_type")

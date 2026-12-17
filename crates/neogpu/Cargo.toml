@@ -8,3 +8,8 @@ license.workspace = true
 
 [dependencies]
 adreno-regs = { path = "../adreno-regs" }
+# NeoSymbian/e32-rs's `e32::gpu` (the NeoGpu LDD), for the `e32gpu` backend: the Symbian target only.
+e32 = { git = "https://github.com/NeoSymbian/e32-rs", rev = "3e54ea2559ac059f4a30c4cbcd8b028864fe391b", optional = true }
+
+[features]
+e32 = ["dep:e32"]
